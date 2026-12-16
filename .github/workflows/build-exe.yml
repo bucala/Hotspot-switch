@@ -1,0 +1,47 @@
+name: Build Windows EXE
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build Hotspot switch
+    runs-on: windows-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Set up .NET SDK
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+
+      - name: Build executable
+        run: ./build.ps1
+
+      - name: Verify executable
+        run: |
+          $exe = Get-Item -LiteralPath 'dist/Hotspot switch.exe' -ErrorAction Stop
+          if ($exe.Length -eq 0) { throw 'The executable is empty.' }
+          Write-Host "Built $($exe.Name) ($($exe.Length) bytes)"
+
+      - name: Upload executable
+        uses: actions/upload-artifact@v4
+        with:
+          name: Hotspot-switch-windows
+          path: |
+            dist/Hotspot switch.exe
+            dist/Hotspot switch.exe.config
+          if-no-files-found: error
+          retention-days: 30

@@ -42,6 +42,16 @@ Potrebujete **.NET SDK 8** (stačí bez admin práv). Visual Studio nie je potre
 
 Pri prvom zostavení sa z NuGet stiahnu balíky `Microsoft.Windows.SDK.Contracts` (WinRT API) a `Microsoft.NETFramework.ReferenceAssemblies`. Do výsledného exe sa nepribaľujú.
 
+## Automatické zostavenie cez GitHub Actions
+
+Workflow **Build Windows EXE** (`.github/workflows/build-exe.yml`) zostaví aplikáciu na Windows pri každom pushi, pull requeste alebo ručnom spustení. Používa .NET SDK 8 a existujúci `build.ps1`.
+
+1. Otvorte [Actions → Build Windows EXE](https://github.com/bucala/Hotspot-switch/actions/workflows/build-exe.yml).
+2. Vyberte úspešný beh alebo kliknite na **Run workflow** pre ručné zostavenie.
+3. V časti **Artifacts** stiahnite **Hotspot-switch-windows**. ZIP obsahuje `Hotspot switch.exe` a jeho `.config` súbor. Artefakt je dostupný 30 dní; na stiahnutie sa prihláste do GitHubu.
+
+Workflow hotspot nespúšťa ani nemení sieťové nastavenia. EXE nie je digitálne podpísané, preto Windows môže zobraziť upozornenie SmartScreen.
+
 ## Nasadenie pre viacerých používateľov
 
 1. Skopírujte `Hotspot switch.exe` do spoločného priečinka (napr. `C:\Program Files\H2S Hotspot\` cez softvérovú distribúciu, alebo na sieťový disk) a vytvorte zástupcu.
